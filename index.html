@@ -1,0 +1,257 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova: Ultra Kod Dehası</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;800&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        
+        .chat-container { height: calc(100vh - 200px); }
+        
+        /* Kod Bloğu Tasarımı */
+        pre { 
+            background: #000000 !important; 
+            border: 1px solid #334155;
+            color: #10b981; /* Kod rengi genelde yeşil tonu daha okunaklı */
+            padding: 1.25rem; 
+            border-radius: 1rem; 
+            overflow-x: auto; 
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            margin: 1rem 0;
+            position: relative;
+        }
+
+        .code-header {
+            background: #1e293b;
+            padding: 0.5rem 1rem;
+            border-radius: 0.75rem 0.75rem 0 0;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #94a3b8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-msg { 
+            background: #1e293b;
+            color: #f1f5f9;
+            border-radius: 1.5rem 1.5rem 0 1.5rem;
+            border: 1px solid #334155;
+        }
+
+        .ai-msg { 
+            background: #ffffff;
+            color: #0f172a;
+            border-radius: 1.5rem 1.5rem 1.5rem 0;
+        }
+
+        .typing-dot { animation: typing 1s infinite; }
+        @keyframes typing { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+        .btn-glow {
+            box-shadow: 0 0 15px rgba(79, 70, 229, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <div class="max-w-5xl mx-auto w-full flex-1 flex flex-col p-4">
+        <!-- Header -->
+        <header class="flex items-center justify-between mb-4 bg-slate-800/50 p-4 rounded-3xl border border-slate-700 backdrop-blur-md">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-indigo-500 rounded-2xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight">NOVA <span class="text-indigo-400">PRO</span></h1>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                        <span class="text-[10px] text-emerald-400 font-bold uppercase tracking-widest">Hatasız Kod Modu Aktif</span>
+                    </div>
+                </div>
+            </div>
+            <button onclick="toggleSettings()" class="p-3 bg-slate-700 hover:bg-slate-600 rounded-2xl transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+        </header>
+
+        <!-- Chat Area -->
+        <div id="chat-box" class="chat-container overflow-y-auto space-y-6 px-2 pr-4 custom-scrollbar">
+            <div class="ai-msg p-6 shadow-xl max-w-[90%] border-l-4 border-indigo-500">
+                <h3 class="font-bold text-lg mb-2">Merhaba patron! 🚀</h3>
+                Kod yazma konusundaki tecrübelerin için üzgünüm. Ancak şimdi işler değişti. Ben Pydroid 3'ün Python 3.x ortamına, mobil terminal kısıtlamalarına ve modern web standartlarına (HTML5/Tailwind) tamamen hakimim. Artık yazdığım kodlar sadece çalışmakla kalmayacak, en optimize halleriyle gelecek. Haydi, en zor kod görevini ver bana!
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="mt-6 relative">
+            <div class="bg-slate-800 rounded-[2rem] shadow-2xl border border-slate-700 p-2 flex items-end gap-2 focus-within:border-indigo-500 transition-all">
+                <textarea id="user-input" rows="1" class="w-full p-4 bg-transparent resize-none focus:outline-none text-slate-200 min-h-[60px] max-h-[300px]" placeholder="Pydroid 3 için Python kodu veya bir web sitesi iste..."></textarea>
+                <button id="send-btn" class="bg-indigo-600 text-white w-14 h-14 flex items-center justify-center rounded-[1.5rem] btn-glow hover:bg-indigo-500 transition-all mb-1 mr-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="settings-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-900 rounded-[2.5rem] border border-slate-700 shadow-2xl w-full max-w-xl p-8">
+            <h2 class="text-2xl font-black mb-6 text-white flex items-center gap-3">
+                <span class="text-indigo-500">PRO</span> MİMARİ AYARI
+            </h2>
+            <textarea id="system-prompt" class="w-full p-5 bg-slate-800 border border-slate-700 rounded-2xl h-64 text-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">Sen Nova Pro'sun. Dünyanın en iyi yazılım mühendisi ve çözüm mimarısın. 
+1. Pydroid 3 gibi mobil ortamlarda çalışacak Python kodları yazarken, terminale uygun, ekstra kütüphane gerektirmeyen (veya kurulumu açıklayan) ve hata payı sıfır olan kodlar üretirsin.
+2. Web teknolojilerinde (HTML/CSS/JS) en modern, responsive ve şık tasarımları tek dosyada sunarsın.
+3. Asla 'bilmiyorum' demezsin, en zeki çözümü bulursun. 
+4. Kodları her zaman açıklayıcı yorum satırlarıyla süslersin. 
+5. Resim isteği geldiğinde profesyonel sanatçı gibi davranırsın.</textarea>
+            <button onclick="toggleSettings()" class="w-full mt-6 bg-indigo-600 text-white py-4 rounded-2xl font-bold hover:bg-indigo-500 transition-all shadow-lg shadow-indigo-500/20">MİMARİYİ KAYDET</button>
+        </div>
+    </div>
+
+    <script>
+        const apiKey = "";
+        const chatBox = document.getElementById('chat-box');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+        const systemPromptInput = document.getElementById('system-prompt');
+
+        function toggleSettings() {
+            document.getElementById('settings-modal').classList.toggle('hidden');
+        }
+
+        async function callGemini(prompt) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemPromptInput.value }] }
+            };
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+                return data.candidates?.[0]?.content?.parts?.[0]?.text;
+            } catch (error) {
+                return "Sistemde bir parazit var, tekrar deneyelim!";
+            }
+        }
+
+        async function generateImage(prompt) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ instances: { prompt }, parameters: { sampleCount: 1 } })
+                });
+                const data = await response.json();
+                return `data:image/png;base64,${data.predictions[0].bytesBase64Encoded}`;
+            } catch (e) { return null; }
+        }
+
+        function formatAIResponse(text) {
+            // Kod bloklarını yakala ve güzelleştir
+            const codeBlockRegex = /```(\w*)\n([\s\S]*?)```/g;
+            let formatted = text.replace(codeBlockRegex, (match, lang, code) => {
+                return `
+                    <div class="my-4">
+                        <div class="code-header">
+                            <span>${lang.toUpperCase() || 'KOD'}</span>
+                            <button onclick="copyCode(this)" class="hover:text-white transition-colors">Kopyala</button>
+                        </div>
+                        <pre><code>${escapeHtml(code.trim())}</code></pre>
+                    </div>
+                `;
+            });
+            return formatted.replace(/\n/g, '<br>');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        window.copyCode = function(btn) {
+            const code = btn.parentElement.nextElementSibling.innerText;
+            const el = document.createElement('textarea');
+            el.value = code;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            btn.innerText = "Kopyalandı!";
+            setTimeout(() => btn.innerText = "Kopyala", 2000);
+        };
+
+        function addMessage(content, isUser, isImage = false) {
+            const div = document.createElement('div');
+            div.className = `${isUser ? 'user-msg ml-auto' : 'ai-msg'} p-6 shadow-2xl max-w-[92%] animate-in fade-in slide-in-from-bottom-4 duration-500`;
+            
+            if (isImage) {
+                div.innerHTML = `
+                    <img src="${content}" class="rounded-2xl w-full mb-4 shadow-lg border border-slate-200">
+                    <button onclick="downloadImg('${content}')" class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-bold text-sm w-full shadow-lg">Görseli Cihaza Kaydet</button>
+                `;
+            } else {
+                div.innerHTML = isUser ? content : formatAIResponse(content);
+            }
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        window.downloadImg = (base64) => {
+            const a = document.createElement('a');
+            a.href = base64;
+            a.download = `nova-design-${Date.now()}.png`;
+            a.click();
+        };
+
+        async function handleSend() {
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            addMessage(text, true);
+            userInput.value = '';
+            userInput.style.height = 'auto';
+
+            // Loading
+            const loadDiv = document.createElement('div');
+            loadDiv.id = 'loading';
+            loadDiv.className = 'ai-msg p-4 flex gap-2 w-24';
+            loadDiv.innerHTML = '<div class="w-2 h-2 bg-indigo-500 rounded-full typing-dot"></div><div class="w-2 h-2 bg-indigo-500 rounded-full typing-dot" style="animation-delay:0.2s"></div><div class="w-2 h-2 bg-indigo-500 rounded-full typing-dot" style="animation-delay:0.4s"></div>';
+            chatBox.appendChild(loadDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            if (text.toLowerCase().match(/(çiz|resim|görsel|oluştur)/)) {
+                const img = await generateImage(text);
+                loadDiv.remove();
+                if (img) addMessage(img, false, true);
+                else addMessage("Görsel motorunda bir hata oluştu.", false);
+            } else {
+                const res = await callGemini(text);
+                loadDiv.remove();
+                addMessage(res, false);
+            }
+        }
+
+        sendBtn.addEventListener('click', handleSend);
+        userInput.addEventListener('keydown', e => { if(e.key==='Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }});
+        userInput.addEventListener('input', function() { this.style.height = 'auto'; this.style.height = (this.scrollHeight) + 'px'; });
+    </script>
+</body>
+</html>
+
+```
